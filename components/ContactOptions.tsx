@@ -8,18 +8,7 @@ const options = [
     description: 'Submit a detailed request to our support team for technical or account-related issues.',
     href: '/raise-ticket',
     cta: 'Open a Ticket',
-  },
-  {
-    title: 'Knowledge Base',
-    description: 'Browse our comprehensive library of articles, guides, and frequently asked questions.',
-    href: '/knowledge-base',
-    cta: 'Explore Articles',
-  },
-  {
-    title: 'Live Chat',
-    description: 'Connect with a support agent in real-time for immediate assistance.',
-    href: '/live-chat',
-    cta: 'Start Chatting',
+    disabled: false,
   },
 ];
 
@@ -46,9 +35,15 @@ export default function ContactOptions() {
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
                   <p className="flex-auto">{option.description}</p>
                   <p className="mt-6">
-                    <Link href={option.href} className="text-sm font-semibold leading-6 text-blue-600">
-                      {option.cta} <span aria-hidden="true">→</span>
-                    </Link>
+                    {option.disabled ? (
+                      <span className="text-sm font-semibold leading-6 text-gray-400 cursor-not-allowed">
+                        {option.cta} <span aria-hidden="true">→</span>
+                      </span>
+                    ) : (
+                      <Link href={option.href} className="text-sm font-semibold leading-6 text-blue-600">
+                        {option.cta} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </p>
                 </dd>
               </div>
